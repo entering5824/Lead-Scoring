@@ -1,0 +1,133 @@
+/* ═══════════════════════════════════════════════════════════════
+   LeadScore AI  –  Global CSS  (dark premium design)
+   ═══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* palette */
+  --bg-0:   #050814;
+  --bg-1:   #0a0f1e;
+  --bg-2:   #0f1629;
+  --bg-3:   #141c35;
+  --bg-card: rgba(15, 22, 41, 0.85);
+  --border:  rgba(99, 130, 255, 0.14);
+  --border-h: rgba(99, 130, 255, 0.35);
+
+  /* brand */
+  --accent:   #6382ff;
+  --accent-2: #7c3aed;
+  --accent-g:  linear-gradient(135deg, #6382ff 0%, #7c3aed 100%);
+  --gold:     #f7c948;
+  --teal:     #14b8a6;
+
+  /* status */
+  --hot:  #f43f5e;
+  --warm: #f97316;
+  --cold: #64748b;
+
+  /* text */
+  --text-1: #f1f5ff;
+  --text-2: #a8b4d0;
+  --text-3: #6874a0;
+
+  /* misc */
+  --radius:    12px;
+  --radius-lg: 20px;
+  --shadow:    0 8px 32px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 40px rgba(99, 130, 255, 0.15);
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+  background:  var(--bg-0);
+  color:       var(--text-1);
+  min-height:  100vh;
+  line-height: 1.6;
+  overflow-x:  hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-1); }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Utilities ─────────────────────────────────── */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.glass:hover { border-color: var(--border-h); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-hot  { background: rgba(244, 63, 94,  0.18); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+.badge-warm { background: rgba(249, 115, 22, 0.18); color: #fb923c; border: 1px solid rgba(249,115,22,0.3); }
+.badge-cold { background: rgba(100, 116, 139,0.18); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+.badge-conv { background: rgba(20, 184, 166, 0.18); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.3); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--radius);
+  font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; border: none;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: var(--accent-g);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(99, 130, 255, 0.4);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(99, 130, 255, 0.55);
+}
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-ghost {
+  background: var(--bg-3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--bg-2); color: var(--text-1); border-color: var(--border-h); }
+
+/* ── Form ──────────────────────────────────────── */
+.field-label {
+  display: block; font-size: 0.78rem; font-weight: 600;
+  color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+input, select {
+  width: 100%; padding: 10px 14px;
+  background: var(--bg-3); border: 1px solid var(--border);
+  border-radius: var(--radius); color: var(--text-1);
+  font-size: 0.88rem; font-family: inherit;
+  transition: var(--transition);
+  outline: none;
+}
+input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 130, 255, 0.15);
+}
+select option { background: var(--bg-3); color: var(--text-1); }
+input::placeholder { color: var(--text-3); }
+
+/* ── Animations ────────────────────────────────── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+@keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:.5} }
+@keyframes shimmer  { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+@keyframes spin     { to{transform:rotate(360deg)} }
+@keyframes countUp  { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+@keyframes glow     { 0%,100%{box-shadow:0 0 15px rgba(99,130,255,.3)} 50%{box-shadow:0 0 35px rgba(99,130,255,.6)} }
+
+.fade-up { animation: fadeUp 0.45s ease forwards; }

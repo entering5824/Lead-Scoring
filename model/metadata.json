@@ -1,0 +1,201 @@
+{
+  "model_type": "XGBoost",
+  "n_features": 28,
+  "feature_names": [
+    "TotalVisits",
+    "Total Time Spent on Website",
+    "Page Views Per Visit",
+    "Asymmetrique Activity Score",
+    "Asymmetrique Profile Score",
+    "Lead Origin",
+    "Lead Source",
+    "Do Not Email",
+    "Do Not Call",
+    "Last Activity",
+    "Country",
+    "Specialization",
+    "What is your current occupation",
+    "Search",
+    "Magazine",
+    "Newspaper Article",
+    "X Education Forums",
+    "Newspaper",
+    "Digital Advertisement",
+    "Through Recommendations",
+    "Tags",
+    "Lead Quality",
+    "Lead Profile",
+    "City",
+    "A free copy of Mastering The Interview",
+    "Last Notable Activity",
+    "Asymmetrique Activity Index",
+    "Asymmetrique Profile Index"
+  ],
+  "num_features": [
+    "TotalVisits",
+    "Total Time Spent on Website",
+    "Page Views Per Visit",
+    "Asymmetrique Activity Score",
+    "Asymmetrique Profile Score"
+  ],
+  "cat_features": [
+    "Lead Origin",
+    "Lead Source",
+    "Do Not Email",
+    "Do Not Call",
+    "Last Activity",
+    "Country",
+    "Specialization",
+    "What is your current occupation",
+    "Search",
+    "Magazine",
+    "Newspaper Article",
+    "X Education Forums",
+    "Newspaper",
+    "Digital Advertisement",
+    "Through Recommendations",
+    "Tags",
+    "Lead Quality",
+    "Lead Profile",
+    "City",
+    "A free copy of Mastering The Interview",
+    "Last Notable Activity",
+    "Asymmetrique Activity Index",
+    "Asymmetrique Profile Index"
+  ],
+  "feature_importance": [
+    {
+      "name": "Lead Quality",
+      "importance": 0.334748
+    },
+    {
+      "name": "Tags",
+      "importance": 0.128356
+    },
+    {
+      "name": "Lead Origin",
+      "importance": 0.103013
+    },
+    {
+      "name": "Last Notable Activity",
+      "importance": 0.066438
+    },
+    {
+      "name": "Lead Profile",
+      "importance": 0.049249
+    },
+    {
+      "name": "Total Time Spent on Website",
+      "importance": 0.037313
+    },
+    {
+      "name": "Lead Source",
+      "importance": 0.035638
+    },
+    {
+      "name": "Asymmetrique Activity Score",
+      "importance": 0.032209
+    },
+    {
+      "name": "Last Activity",
+      "importance": 0.030348
+    },
+    {
+      "name": "Do Not Email",
+      "importance": 0.025675
+    },
+    {
+      "name": "What is your current occupation",
+      "importance": 0.021362
+    },
+    {
+      "name": "Page Views Per Visit",
+      "importance": 0.019617
+    },
+    {
+      "name": "Country",
+      "importance": 0.018895
+    },
+    {
+      "name": "Asymmetrique Profile Index",
+      "importance": 0.018408
+    },
+    {
+      "name": "Asymmetrique Activity Index",
+      "importance": 0.014913
+    },
+    {
+      "name": "TotalVisits",
+      "importance": 0.013673
+    },
+    {
+      "name": "A free copy of Mastering The Interview",
+      "importance": 0.013359
+    },
+    {
+      "name": "Asymmetrique Profile Score",
+      "importance": 0.01265
+    },
+    {
+      "name": "Specialization",
+      "importance": 0.012148
+    },
+    {
+      "name": "City",
+      "importance": 0.011989
+    },
+    {
+      "name": "Do Not Call",
+      "importance": 0.0
+    },
+    {
+      "name": "Search",
+      "importance": 0.0
+    },
+    {
+      "name": "Magazine",
+      "importance": 0.0
+    },
+    {
+      "name": "Newspaper Article",
+      "importance": 0.0
+    },
+    {
+      "name": "X Education Forums",
+      "importance": 0.0
+    },
+    {
+      "name": "Newspaper",
+      "importance": 0.0
+    },
+    {
+      "name": "Digital Advertisement",
+      "importance": 0.0
+    },
+    {
+      "name": "Through Recommendations",
+      "importance": 0.0
+    }
+  ],
+  "metrics": {
+    "auc": 0.9832,
+    "accuracy": 0.9448,
+    "f1": 0.9291,
+    "cv_auc_mean": 0.9851,
+    "cv_auc_std": 0.0031,
+    "baseline_rf_auc": 0.9731
+  },
+  "confusion_matrix": [
+    [
+      1078,
+      58
+    ],
+    [
+      44,
+      668
+    ]
+  ],
+  "train_samples": 7392,
+  "test_samples": 1848,
+  "positive_rate": 0.3854
+}
