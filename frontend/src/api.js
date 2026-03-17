@@ -19,4 +19,7 @@ export const api = {
     demoLeads: () => request('/leads/demo'),
     predict: (body) => request('/predict', { method: 'POST', body: JSON.stringify(body) }),
     predictBatch: (body) => request('/predict/batch', { method: 'POST', body: JSON.stringify(body) }),
+    createLead: (body) => request('/leads', { method: 'POST', body: JSON.stringify(body) }),
+    listLeads: (limit = 50) => request(`/leads?limit=${encodeURIComponent(limit)}`),
+    getLead: (id) => request(`/leads/${encodeURIComponent(id)}`),
 }

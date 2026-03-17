@@ -28,13 +28,15 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from .storage import LeadRecord, get_session, init_db, loads, dumps
+
 # ─── Paths ────────────────────────────────────────────────────────────────────
 BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(BASE_DIR, "model", "lead_score_model.pkl")
 META_PATH  = os.path.join(BASE_DIR, "model", "metadata.json")
 
 # ─── Load artefacts ───────────────────────────────────────────────────────────
-print("Loading model…", end=" ", flush=True)
+print("Loading model...", end=" ", flush=True)
 artefact        = joblib.load(MODEL_PATH)
 model           = artefact["model"]
 label_encoders  = artefact["label_encoders"]
@@ -44,7 +46,7 @@ all_cols        = artefact["all_cols"]
 
 with open(META_PATH) as f:
     metadata = json.load(f)
-print("✅")
+print("OK")
 
 # ─── FastAPI app ─────────────────────────────────────────────────────────────
 app = FastAPI(
@@ -61,6 +63,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.on_event("startup")
+def _startup():
+    init_db()
 
 
 # ─── Schemas ──────────────────────────────────────────────────────────────────
@@ -114,6 +120,12 @@ class PredictionResult(BaseModel):
     tier:               str           # Hot / Warm / Cold
     top_factors:        List[Dict]
     inference_ms:       float
+
+
+class StoredLead(PredictionResult):
+    id: int
+    created_at: str
+    features: Dict[str, Any]
 
 
 class BatchRequest(BaseModel):
@@ -306,6 +318,67 @@ def ranked_leads(k: int = 50):
     results = [make_prediction(lead) for lead in DEMO_LEADS_RAW]
     results.sort(key=lambda r: r.probability, reverse=True)
     return results[:k]
+
+
+@app.post("/leads", response_model=StoredLead, tags=["Leads"])
+def create_lead(req: PredictionRequest):
+    """
+    Persist a real lead submission + its prediction result.
+    This is the "product" piece that records real user data.
+    """
+    result = make_prediction(req)
+    with get_session() as session:
+        rec = LeadRecord(
+            lead_name=req.lead_name,
+            features_json=dumps(req.features.model_dump(by_alias=True)),
+            result_json=dumps(result.model_dump()),
+        )
+        session.add(rec)
+        session.commit()
+        session.refresh(rec)
+
+        return StoredLead(
+            id=rec.id,
+            created_at=rec.created_at.isoformat(),
+            features=loads(rec.features_json),
+            **loads(rec.result_json),
+        )
+
+
+@app.get("/leads", response_model=List[StoredLead], tags=["Leads"])
+def list_leads(limit: int = 50):
+    if limit < 1 or limit > 200:
+        raise HTTPException(status_code=400, detail="limit must be between 1 and 200")
+    with get_session() as session:
+        rows = (
+            session.query(LeadRecord)
+            .order_by(LeadRecord.id.desc())
+            .limit(limit)
+            .all()
+        )
+        return [
+            StoredLead(
+                id=r.id,
+                created_at=r.created_at.isoformat(),
+                features=loads(r.features_json),
+                **loads(r.result_json),
+            )
+            for r in rows
+        ]
+
+
+@app.get("/leads/{lead_id}", response_model=StoredLead, tags=["Leads"])
+def get_lead(lead_id: int):
+    with get_session() as session:
+        r = session.get(LeadRecord, lead_id)
+        if not r:
+            raise HTTPException(status_code=404, detail="Lead not found")
+        return StoredLead(
+            id=r.id,
+            created_at=r.created_at.isoformat(),
+            features=loads(r.features_json),
+            **loads(r.result_json),
+        )
 
 
 def _get_base_model():

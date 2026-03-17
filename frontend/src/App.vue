@@ -482,6 +482,7 @@ async function predict() {
         'Do Not Call':                   'No',
       }
     }
+    // Analyst app: prediction only (recording handled by the separate collector app)
     predictResult.value = await api.predict(body)
   } catch(e) {
     predictError.value = e.message || 'Prediction failed'

@@ -13,13 +13,18 @@ start "LeadScore API" cmd /k "cd /d "%~dp0" && python -m uvicorn api.main:app --
 REM Wait a moment for backend to warm up
 timeout /t 4 /nobreak >nul
 
-REM Start Vue frontend in a new window
-echo [2/2] Starting Vue frontend on http://localhost:5173 ...
-start "LeadScore Frontend" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+REM Start Analyst (existing) Vue frontend in a new window
+echo [2/3] Starting Analyst app on http://localhost:5173 ...
+start "LeadScore Analyst" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+
+REM Start Collector (new) Vue frontend in a new window
+echo [3/3] Starting Collector app on http://localhost:5174 ...
+start "LeadScore Collector" cmd /k "cd /d "%~dp0collector" && npm run dev"
 
 echo.
-echo  ✅  Both servers started!
+echo  ✅  All servers started!
 echo  API docs: http://localhost:8000/docs
-echo  App:      http://localhost:5173
+echo  Analyst:  http://localhost:5173
+echo  Collector:http://localhost:5174
 echo.
 pause
